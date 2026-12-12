@@ -14,7 +14,7 @@
     <section>
       <h2>发出读者邀请</h2>
       <label>公开到访说明 <textarea id="arrival-directions" maxlength="1200" rows="4"></textarea></label>
-      <button id="arrival-invite" type="button">登记一位读者到访</button>
+      <button id="arrival-invite" type="button">核验首屏并登记一位读者到访</button>
       <output id="arrival-invite-result" role="status"></output>
       <label id="arrival-address-wrap" hidden>发给读者的邀请地址 <input id="arrival-address" readonly></label>
     </section>
@@ -34,6 +34,50 @@
       </form>
       <output id="arrival-redemption-result" role="status"></output>
       <button id="arrival-receipt" type="button" disabled>下载本站到访回执</button>
+    </section>
+    <section>
+      <h2>按原邀请号查明承办站</h2>
+      <form id="arrival-lookup">
+        <label>原邀请号 <input id="arrival-lookup-id" maxlength="36" required></label>
+        <button type="submit">查看实际承办站及核验地址</button>
+      </form>
+      <output id="arrival-lookup-result" role="status"></output>
+    </section>
+    <section>
+      <h2>受理旅客改派（本站为原承办站）</h2>
+      <form id="arrival-transfer-form">
+        <label>原邀请号 <input id="arrival-transfer-id" maxlength="36" required></label>
+        <label>接手站点 <input id="arrival-transfer-target" maxlength="80" required></label>
+        <button type="submit">受理并下载到访改派单</button>
+      </form>
+      <output id="arrival-transfer-result" role="status"></output>
+    </section>
+    <section>
+      <h2>接手站按改派办理</h2>
+      <label>原站改派单 <input id="arrival-order-file" type="file" accept=".json,application/json"></label>
+      <p id="arrival-order-details"></p>
+      <button id="arrival-accept" type="button" disabled>核验本站地址并登记接手</button>
+      <output id="arrival-accept-result" role="status"></output>
+      <button id="arrival-acceptance-download" type="button" disabled>下载接手确认</button>
+      <label>原站让出凭据 <input id="arrival-release-file" type="file" accept=".json,application/json"></label>
+      <output id="arrival-release-intake-result" role="status"></output>
+      <label id="arrival-passenger-address-wrap" hidden>按原号发给旅客的地址 <input id="arrival-passenger-address" readonly></label>
+    </section>
+    <section>
+      <h2>原承办站登记接手与让出</h2>
+      <label>接手站接手确认 <input id="arrival-acceptance-file" type="file" accept=".json,application/json"></label>
+      <output id="arrival-acceptance-result" role="status"></output>
+      <form id="arrival-release-form">
+        <label>原邀请号 <input id="arrival-release-id" maxlength="36" required></label>
+        <button id="arrival-release" type="submit" disabled>正式让出该邀请</button>
+      </form>
+      <output id="arrival-release-result" role="status"></output>
+      <button id="arrival-release-download" type="button" disabled>下载让出凭据</button>
+    </section>
+    <section>
+      <h2>原承办站登记实际核销</h2>
+      <label>接手站核销回执 <input id="arrival-completion-file" type="file" accept=".json,application/json"></label>
+      <output id="arrival-completion-result" role="status"></output>
     </section>
   </main>
   <script type="module" src="./site-arrivals.js"></script>
